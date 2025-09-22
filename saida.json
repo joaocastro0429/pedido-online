@@ -1,0 +1,11 @@
+{
+  "results": [
+    {
+      "orderId": "order-1",
+      "boxes": [
+        { "size": "Caixa 3", "products": ["p3"] },
+        { "size": "Caixa 1", "products": ["p1", "p2"] }
+      ]
+    }
+  ]
+}

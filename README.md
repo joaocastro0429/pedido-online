@@ -31,6 +31,20 @@
 $ npm install
 ```
 
+## Running with Docker
+
+Build and run with docker compose (there is a sample `docker-compose.yml`):
+
+```bash
+$ docker compose build --no-cache
+$ docker compose up -d
+```
+
+The API will be available at http://localhost:3000. Swagger docs: http://localhost:3000/api/docs
+
+Example: POST the contents of `entrada.json` to `/api/pack` to see a suggested packing in `saida.json` style.
+
+
 ## Compile and run the project
 
 ```bash

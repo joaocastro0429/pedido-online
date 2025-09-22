@@ -1,0 +1,12 @@
+{
+  "orders": [
+    {
+      "id": "order-1",
+      "products": [
+        { "id": "p1", "height": 10, "width": 20, "length": 30 },
+        { "id": "p2", "height": 5, "width": 10, "length": 15 },
+        { "id": "p3", "height": 40, "width": 30, "length": 20 }
+      ]
+    }
+  ]
+}
