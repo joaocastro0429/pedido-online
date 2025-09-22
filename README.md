@@ -21,11 +21,49 @@
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-## Description
+## Microserviço de Embalagem - Loja do Seu Manoel
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+Este é um microserviço desenvolvido para otimizar o processo de embalagem de produtos da Loja do Seu Manoel. O serviço é responsável por calcular a melhor combinação de caixas para embalar os produtos de cada pedido, garantindo eficiência no uso dos recursos e segurança no transporte dos itens.
 
-## Project setup
+## Funcionalidades
+
+- Processamento de pedidos múltiplos
+- Cálculo automático da melhor caixa para cada produto
+- Validação de dimensões dos produtos
+- Otimização do uso de caixas
+- API RESTful com documentação Swagger
+- Testes automatizados (unitários e E2E)
+
+## Tecnologias Utilizadas
+
+- **Node.js** - Ambiente de execução
+- **NestJS** - Framework para construção de aplicações Node.js escaláveis
+- **TypeScript** - Linguagem de programação
+- **Jest** - Framework de testes
+- **Swagger/OpenAPI** - Documentação da API
+- **Docker** - Containerização
+- **Docker Compose** - Orquestração de containers
+
+## Estrutura do Projeto
+
+```
+pedido-online/
+├── src/
+│   ├── packing/              # Módulo principal de empacotamento
+│   │   ├── dto/             # Data Transfer Objects
+│   │   ├── entities/        # Entidades do domínio
+│   │   ├── packing.controller.ts
+│   │   ├── packing.service.ts
+│   │   └── packing.module.ts
+│   ├── app.module.ts
+│   └── main.ts
+├── test/                    # Testes E2E
+├── docker-compose.yml
+├── Dockerfile
+└── package.json
+```
+
+## Instalação
 
 ```bash
 $ npm install
@@ -58,18 +96,76 @@ $ npm run start:dev
 $ npm run start:prod
 ```
 
-## Run tests
+## API Endpoints
+
+### POST /api/pack
+
+Processa pedidos e retorna as configurações de embalagem otimizadas.
+
+**Exemplo de Requisição:**
+```json
+{
+  "orders": [
+    {
+      "id": "order-1",
+      "products": [
+        {
+          "id": "prod-1",
+          "height": 20,
+          "width": 30,
+          "length": 40
+        }
+      ]
+    }
+  ]
+}
+```
+
+**Exemplo de Resposta:**
+```json
+{
+  "results": [
+    {
+      "orderId": "order-1",
+      "boxes": [
+        {
+          "type": "Caixa Media",
+          "products": ["prod-1"]
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Testes
+
+O projeto inclui testes unitários e de integração (E2E) que cobrem:
+
+- Lógica de empacotamento
+- Validação de entrada
+- Endpoints da API
+- Casos de erro e exceção
 
 ```bash
-# unit tests
-$ npm run test
+# Executar todos os testes
+$ npm test
 
-# e2e tests
+# Executar testes E2E
 $ npm run test:e2e
 
-# test coverage
+# Executar testes com cobertura
 $ npm run test:cov
 ```
+
+## Arquitetura
+
+O serviço foi desenvolvido seguindo os princípios SOLID e Clean Architecture:
+
+1. **Controller Layer**: Manipula as requisições HTTP e validação de entrada
+2. **Service Layer**: Contém a lógica de negócio para empacotamento
+3. **Domain Layer**: Define as entidades e regras de negócio
+4. **DTO Layer**: Objetos de transferência de dados para validação e serialização
 
 ## Deployment
 
@@ -101,12 +197,18 @@ Check out a few resources that may come in handy when working with NestJS:
 
 Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
 
-## Stay in touch
+## Contribuindo
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+1. Faça um fork do projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/nova-feature`)
+3. Commit suas mudanças (`git commit -m 'Adiciona nova feature'`)
+4. Push para a branch (`git push origin feature/nova-feature`)
+5. Abra um Pull Request
 
-## License
+## Autor
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+- João Castro
+
+## Licença
+
+Este projeto está licenciado sob a licença MIT - veja o arquivo [LICENSE](LICENSE) para mais detalhes.
